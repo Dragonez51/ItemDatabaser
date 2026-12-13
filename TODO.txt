@@ -13,13 +13,19 @@ FIXED    - Upper property column panel (the one for managing property name + pos
 ADDED    - Horizontal items scrolling
 ADDED    - Export only if database is valid;
 ADDED    - Error / Warning / Ok dialog;
+FIXED  ! - If columns are moved, clicking tab jumps across different rows;
 
-FIX  !   - If columns are moved, clicking tab jumps across different rows;
 ADD  *   - Export types: Columns, Items, All;
-ADD      - Quick save if a file is ?selected? (Export => Save; Import => Open);
-ADD      - Move item position;
-ADD  !   - Make the whole table more like a table than rows of TextBox'es (Add an option to select many rows / columns like in excel) (connects to optimization)
+ADD      - Quick save if a file is ?selected? (Export => Save; Import => Open); (connects to AutoSave)
+ADD      - Move item position; (do it during drag&drop update)
+ADD  ?   - Make the whole table more like a table than rows of TextBox'es (Add an option to select many rows / columns like in excel) (connects to optimization)
 ADD      - Better styling (backgrounds, icons etc.);
+ADD      - Confirm column delete action; Create a notification helper for confirmation action;
+ADD      - AutoSave option; 
+ADD      - Notification why did validation go wrong;
+ADD      - App Icon; (I see it as an item that fades into bits?)
+ADD      - Item searcher;
+ADD  *   - Mass item delete;
 
 REMAKE:
 RMK DONE - Data structure of categories-items should be: Category[PropertyDefinition | Items], Item[PropertyValue] in order not to have too many type variables;

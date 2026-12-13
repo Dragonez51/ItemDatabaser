@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Data;
+using Avalonia.Input.Raw;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -81,6 +82,7 @@ public partial class DataGrid : ObservableObject
             border = new Border();
             border.Classes.Add("HeaderBorder");
             border[Grid.ColumnProperty] = property.Column;
+            border.TabIndex = property.Column;
 
             StackPanel sp = new StackPanel(){ Orientation = Avalonia.Layout.Orientation.Vertical };
             sp.Classes.Add("HeaderStackPanel");
@@ -188,6 +190,7 @@ public partial class DataGrid : ObservableObject
             NameBox[Grid.ColumnProperty] = 0;
             NameBox[Grid.RowProperty] = rowIndex;
             NameBox.Classes.Add("NameBox");
+            NameBox.TabIndex = rowIndex*LoadedCategory.PropDefs.Count;
 
             MainGrid.Children.Add(NameBox);
 
@@ -203,6 +206,7 @@ public partial class DataGrid : ObservableObject
                 ValueBox[Grid.ColumnProperty] = property.PropertyDefinition.Column;
                 ValueBox[Grid.RowProperty] = rowIndex;
                 ValueBox.DataContext = property;
+                ValueBox.TabIndex = property.PropertyDefinition.Column+(rowIndex*LoadedCategory.PropDefs.Count);
                 ValueBox.Classes.Add("ValueBox");
                 ValueBox.Classes.Add("Validate");
 
@@ -215,6 +219,7 @@ public partial class DataGrid : ObservableObject
             Delete.Bind(Button.NameProperty, new ReflectionBinding(nameof(item.ItemID)){ Source = item });
             Delete.Command = DeleteItemCommand;
             Delete.CommandParameter = Delete.Name;
+            Delete.TabIndex = rowIndex*LoadedCategory.PropDefs.Count + LoadedCategory.PropDefs.Count;
 
             var deleteImg = new Image(){ Source = new Bitmap(AssetLoader.Open(new Uri("avares://ItemDatabaser/Assets/Img/Trashcan.png"))) };
             deleteImg.Classes.Add("ButtonImage");
