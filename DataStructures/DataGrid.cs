@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Data;
-using Avalonia.Input.Raw;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -82,7 +81,6 @@ public partial class DataGrid : ObservableObject
             border = new Border();
             border.Classes.Add("HeaderBorder");
             border[Grid.ColumnProperty] = property.Column;
-            border.TabIndex = property.Column;
 
             StackPanel sp = new StackPanel(){ Orientation = Avalonia.Layout.Orientation.Vertical };
             sp.Classes.Add("HeaderStackPanel");

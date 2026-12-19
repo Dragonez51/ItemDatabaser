@@ -15,15 +15,15 @@ public partial class MainWindow : Window
     private async void Export_Click(object? sender, RoutedEventArgs e)
     {
         var isValid = (DataContext as MainWindowViewModel)?.Structure.ValidateDatabase();
-        if(isValid is null) return;
-        if(!(bool)isValid)
-        { 
+        if (isValid is null) return;
+        if (!(bool)isValid)
+        {
             MainWindowViewModel.NotificationService.Show("Cannot export, database is not valid!", "error");
             return;
         }
 
         var topLevel = GetTopLevel(this);
-        if(topLevel is null) return;
+        if (topLevel is null) return;
 
         var file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
@@ -34,7 +34,7 @@ public partial class MainWindow : Window
             }
         });
 
-        if(file is not null)
+        if (file is not null)
         {
             (DataContext as MainWindowViewModel)?.Export(file.Path);
         }
@@ -44,7 +44,7 @@ public partial class MainWindow : Window
     {
         var topLevel = GetTopLevel(this);
 
-        if(topLevel is null) return;
+        if (topLevel is null) return;
 
         var file = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
@@ -56,7 +56,7 @@ public partial class MainWindow : Window
             AllowMultiple = false
         });
 
-        if(file is not null && file.Count == 1)
+        if (file is not null && file.Count == 1)
         {
             (DataContext as MainWindowViewModel)?.Import(file[0].Path);
         }
@@ -65,10 +65,15 @@ public partial class MainWindow : Window
     public void Database_Validate(object? sender, RoutedEventArgs args)
     {
         bool? isValid_null = (DataContext as MainWindowViewModel)?.Structure.ValidateDatabase();
-        if(isValid_null is null) throw new System.Exception("[MainWindow] Database_Validate()=> isValid is null!");
+        if (isValid_null is null) throw new System.Exception("[MainWindow] Database_Validate()=> isValid is null!");
         bool isValid = (bool)isValid_null;
         string message = "Database is " + (isValid ? "valid!" : "invalid!");
         string type = isValid ? "ok" : "error";
         MainWindowViewModel.NotificationService.Show(message, type);
+    }
+
+    private void Action_Confirm(object? sender, RoutedEventArgs e)
+    {
+        MainWindowViewModel.NotificationService.Show("Test confirm", "confirm", 0);
     }
 }

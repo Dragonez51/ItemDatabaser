@@ -27,4 +27,20 @@ public partial class NotificationService : ObservableObject
     {
         Notifications.Remove(notification);
     }
+
+    [RelayCommand]
+    private void Cancel(NotificationViewModel notification)
+    {
+        notification.Result = false;
+        Show("Action canceled", "error");
+        Dismiss(notification);
+    }
+
+    [RelayCommand]
+    private void Confirm(NotificationViewModel notification)
+    {
+        notification.Result = true;
+        Show("Action confirmed", "ok");
+        Dismiss(notification);
+    }
 }

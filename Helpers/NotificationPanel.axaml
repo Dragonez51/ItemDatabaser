@@ -1,0 +1,61 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:helpers="using:ItemDatabaser.Helpers"
+                    >
+    <ControlTheme x:Key="{x:Type helpers:NotificationPanel}" TargetType="helpers:NotificationPanel">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ItemsControl   ItemsSource="{Binding Service.Notifications, RelativeSource={RelativeSource TemplatedParent}}"
+                                HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="helpers:NotificationViewModel"> 
+                            <Panel Classes="Notification" Classes.Animate="{Binding IsInfo}">
+                                <Border Classes.Notification="True" Classes.info="{Binding IsInfo}" Classes.ok="{Binding IsOk}" Classes.error="{Binding IsError}">
+                                    <Panel>
+                                        <Grid ColumnDefinitions="*, Auto" IsVisible="{Binding IsInfo}">
+                                            <TextBlock Text="{Binding Message}" 
+                                            Classes="Notification" 
+                                            Grid.Column="0"
+                                            VerticalAlignment="Center"
+                                            TextAlignment="Center"
+                                            />
+                                            <Button Grid.Column="1"
+                                            Content="x"
+                                            Foreground="RED"
+                                            Command="{Binding $parent[helpers:NotificationPanel].Service.DismissCommand}"
+                                            CommandParameter="{Binding}"
+                                            />
+                                        </Grid>
+                                        <Grid RowDefinitions="*, Auto" IsVisible="{Binding IsConfirm}">
+                                            <TextBlock Text="{Binding Message}" 
+                                            Classes="Notification" 
+                                            Grid.Row="0"
+                                            VerticalAlignment="Center"
+                                            TextAlignment="Center"
+                                            />
+                                            <Grid Grid.Row="1" ColumnDefinitions="*,*,*" HorizontalAlignment="Stretch">
+                                                <Button Grid.Column="0"
+                                                    Content="CANCEL"
+                                                    Classes="default cancel"
+                                                    Command="{Binding $parent[helpers:NotificationPanel].Service.CancelCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    />
+                                                <Button Grid.Column="2"
+                                                    Content="CONFIRM"
+                                                    Classes="default confirm"
+                                                    Padding="3"
+                                                    Command="{Binding $parent[helpers:NotificationPanel].Service.ConfirmCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    />    
+                                            </Grid>
+                                        </Grid>
+                                    </Panel>
+                                </Border>
+                            </Panel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>
