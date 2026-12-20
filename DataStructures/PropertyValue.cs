@@ -1,5 +1,4 @@
 using System;
-using System.Reflection.Metadata;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Avalonia.Media;
@@ -44,9 +43,9 @@ public partial class PropertyValue : ObservableObject
 
         try
         {
-            if(PropertyDefinition?.ValueType is null) throw new Exception("[PropertyValue] Validate() => PropertyDefinition has a null ValueType!");
+            if(PropertyDefinition?.ValueType is null) { Invalid(); return false; };
             var type = Type.GetType(PropertyDefinition.ValueType);
-            if(type is null){ type = Type.GetType("System."+PropertyDefinition.ValueType); if(type is null) throw new Exception("[PropertyValue] Validate() => did not find type of '"+PropertyDefinition.ValueType+"'!"); }
+            if(type is null){ type = Type.GetType("System."+PropertyDefinition.ValueType); if(type is null) { Invalid(); return false; } }
             if(Value is JsonElement)
             { 
                 Value = ((JsonElement)Value).GetString();
@@ -62,7 +61,6 @@ public partial class PropertyValue : ObservableObject
         }
         catch (Exception)
         {
-            // Debug.WriteLine($"[PropertyValue] Validate() => Value.Type: {Value.GetType()}");
             Invalid();
             return false;
         }

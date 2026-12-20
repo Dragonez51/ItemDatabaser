@@ -1,3 +1,10 @@
 Version: 0.3.3
 
 - Fixed TabIndex problem,
+- Fixed Binding error in InspectorView when no node is selected,
+
+- Added logo of a butterfly (idk why but I like it.),
+
+- Turned Notification Helper into a single ControlTheme with a parameter of NotificationService so that it can be reused using multiple notification channels,
+
+- Suppressed useless validation error calls in PropertyValue

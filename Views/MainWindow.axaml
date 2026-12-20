@@ -5,7 +5,7 @@
         Width="800" Height="500"
         x:Class="ItemDatabaser.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/Motylek.ico"
         Title="ItemDatabaser"
         WindowStartupLocation="CenterOwner"
         Background="#133817"
